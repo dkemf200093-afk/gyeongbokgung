@@ -1,0 +1,498 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&family=Noto+Serif+KR:wght@600;700&display=swap');
+
+:root {
+  /* 경복궁 전통 색채 팔레트 (먹색 기와 · 단청 주홍 · 청록 · 금박 · 한지) */
+  --palace-bg: #111419;           /* 기와 먹색 배경 */
+  --palace-surface: #1a1f27;      /* 전각 마루·목재 카드 */
+  --palace-elevated: #232a35;     /* 활성화·호버 표면 */
+  --dancheong-red: #c83e37;       /* 단청 주홍 (석간주) */
+  --dancheong-teal: #1f6e66;      /* 단청 청록 (뇌록) */
+  --gold: #e2b857;                /* 어좌·단청 금박 */
+  --gold-deep: #b38529;           /* 진한 금빛 */
+  --gold-soft: rgba(226, 184, 87, 0.14);
+  --line: rgba(226, 184, 87, 0.28);
+  --hanji: #f4efe6;               /* 한지 미색 본문 */
+  --muted: #a6a29a;               /* 돌담 회색 보조 텍스트 */
+}
+
+/* ---------- 공통 ---------- */
+html,
+body,
+.ui-page-theme-a,
+.ui-page-theme-a .ui-content {
+  background:
+    radial-gradient(circle at 50% -10%, rgba(200, 62, 55, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(31, 110, 102, 0.12) 0%, transparent 40%),
+    var(--palace-bg);
+  color: var(--hanji);
+  color-scheme: dark;
+}
+
+.ui-page-theme-a,
+.ui-page-theme-a .ui-btn,
+.ui-page-theme-a .ui-body-a,
+.ui-page-theme-a input,
+.ui-page-theme-a button {
+  font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  text-shadow: none;
+}
+
+/* 제목 계열은 명조체로 고궁 분위기 연출 */
+.ui-header .ui-title,
+.hero-caption h2,
+.intro-title,
+.page-title {
+  font-family: "Noto Serif KR", "Batang", serif;
+}
+
+/* 헤더: 단청 띠(청록-금박-주홍) 포인트 */
+.ui-header.ui-bar-inherit,
+.ui-header.ui-bar-a,
+.ui-header.ui-bar-b {
+  background: linear-gradient(180deg, #161a21 0%, #0e1116 100%);
+  border: 0;
+  border-bottom: 2px solid var(--gold-deep);
+  box-shadow: 0 3px 0 var(--dancheong-red), 0 6px 20px rgba(0, 0, 0, 0.6);
+  color: var(--gold);
+}
+
+.ui-header .ui-title {
+  margin: 0;
+  padding: 1.05em 1em;
+  font-size: 1.12em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--hanji);
+  text-shadow: 0 2px 10px rgba(226, 184, 87, 0.3);
+}
+
+.ui-header .ui-btn,
+.ui-header .ui-btn:hover,
+.ui-header .ui-btn:focus {
+  background: transparent;
+  border: 0;
+  color: var(--gold);
+  text-shadow: none;
+  box-shadow: none;
+}
+
+/* 푸터 */
+.ui-footer.ui-bar-inherit,
+.ui-footer.ui-bar-a,
+.ui-footer.ui-bar-b {
+  background: #0c0f13;
+  border: 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  text-align: center;
+  padding: 1.1em 1em;
+  font-size: 0.8em;
+  letter-spacing: 0.03em;
+}
+.ui-footer p { margin: 0; }
+
+/* ---------- 홈 ---------- */
+.hero {
+  position: relative;
+  height: 230px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(226, 184, 87, 0.45);
+  background: linear-gradient(180deg, #252b36 0%, #111419 100%);
+  box-shadow:
+    inset 0 0 0 3px rgba(17, 20, 25, 0.65),
+    0 12px 30px rgba(0, 0, 0, 0.65);
+}
+.hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.86) contrast(1.08) saturate(1.08);
+}
+.hero-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2.8em 1.2em 1.1em;
+  color: #fff;
+  background: linear-gradient(to top, rgba(12, 15, 19, 0.96) 20%, rgba(12, 15, 19, 0));
+}
+.hero-caption h2 {
+  margin: 0 0 0.3em;
+  font-size: 1.2em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--gold);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+.hero-caption p {
+  margin: 0;
+  font-size: 0.82em;
+  color: var(--hanji);
+  opacity: 0.9;
+}
+
+.lead {
+  margin: 1.3em 0 1.1em;
+  padding: 0.75em 0.95em;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid var(--dancheong-teal);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.85em;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* 홈 메뉴 리스트: 전각 현판 스타일 */
+.menu-list { margin: 0 0 1em; }
+.menu-list > li { border: 0; margin-bottom: 0.7em; }
+
+/* 평소 상태 + 한 번 클릭한 뒤(:visited) + 클릭 유지 상태(.ui-btn-active) 모두 동일한 밝기 유지 */
+.menu-list > li > a.ui-btn,
+.menu-list > li > a.ui-btn:visited,
+.menu-list > li > a.ui-btn:active,
+.menu-list > li > a.ui-btn.ui-btn-active {
+  position: relative;
+  padding: 1.08em 1.2em 1.08em 1.35em;
+  background: linear-gradient(135deg, var(--palace-surface) 0%, #151920 100%) !important;
+  border: 1px solid var(--line) !important;
+  border-left: 4px solid var(--dancheong-red) !important;
+  border-radius: 8px;
+  color: var(--hanji) !important;
+  opacity: 1 !important;
+  font-size: 1.02em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: all 0.2s ease;
+}
+
+.menu-list > li:nth-child(even) > a.ui-btn,
+.menu-list > li:nth-child(even) > a.ui-btn:visited,
+.menu-list > li:nth-child(even) > a.ui-btn:active,
+.menu-list > li:nth-child(even) > a.ui-btn.ui-btn-active {
+  border-left-color: var(--dancheong-teal) !important;
+}
+
+/* 마우스를 올렸을 때만 금빛으로 강조 */
+@media (hover: hover) {
+  .menu-list > li > a.ui-btn:hover {
+    background: var(--palace-elevated) !important;
+    border-color: var(--gold) !important;
+    border-left-color: var(--gold) !important;
+    color: var(--gold) !important;
+    transform: translateX(3px);
+    box-shadow: 0 6px 18px rgba(226, 184, 87, 0.18);
+  }
+}
+
+/* ---------- 궁궐 소개 ---------- */
+.intro-title {
+  margin: 0.2em 0 0.35em;
+  font-size: 1.45em;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+.intro-title::after {
+  content: " · 景福宮";
+  font-size: 0.65em;
+  font-weight: 600;
+  color: var(--dancheong-red);
+  letter-spacing: 0.05em;
+}
+.intro-sub {
+  margin: 0 0 1.2em;
+  font-size: 0.88em;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.ui-collapsible-set { margin: 0; }
+.ui-collapsible-set .ui-collapsible { margin: 0 0 0.8em; }
+.ui-collapsible-set .ui-collapsible-heading-toggle,
+.ui-collapsible-set .ui-collapsible-heading-toggle:hover {
+  background: var(--palace-surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--hanji);
+  font-weight: 700;
+  padding: 1em 1em 1em 2.6em;
+  text-shadow: none;
+}
+.ui-collapsible-set .ui-collapsible:not(.ui-collapsible-collapsed) > .ui-collapsible-heading > .ui-collapsible-heading-toggle {
+  background: linear-gradient(90deg, rgba(200, 62, 55, 0.22) 0%, var(--palace-elevated) 100%);
+  border-color: var(--gold);
+  color: var(--gold);
+  border-radius: 8px 8px 0 0;
+}
+.ui-collapsible-set .ui-collapsible-content {
+  background: rgba(20, 24, 32, 0.95);
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  padding: 1.05em 1.15em 1.2em;
+  font-size: 0.9em;
+  line-height: 1.8;
+  color: var(--hanji);
+}
+.ui-collapsible-content ul { margin: 0; padding-left: 1.2em; }
+.ui-collapsible-content li { margin-bottom: 0.5em; }
+.ui-collapsible-content li:last-child { margin-bottom: 0; }
+.ui-collapsible-content strong {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ---------- 영상 / 음악 / 안내 ---------- */
+.page-title {
+  margin: 0.2em 0 0.75em;
+  text-align: center;
+  font-size: 1.45em;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+.note-box {
+  margin: 0 0 1.15em;
+  padding: 0.85em 1em;
+  border-left: 4px solid var(--dancheong-red);
+  border-radius: 0 8px 8px 0;
+  background: linear-gradient(90deg, rgba(200, 62, 55, 0.16) 0%, var(--gold-soft) 100%);
+  color: var(--hanji);
+  font-weight: 700;
+  font-size: 0.94em;
+}
+.section-label {
+  margin: 1.35em 0 0.55em;
+  padding-left: 0.55em;
+  border-left: 3px solid var(--gold);
+  font-size: 0.95em;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.video-wrap {
+  position: relative;
+  padding-top: 56.25%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(226, 184, 87, 0.4);
+  background: #000;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+}
+.video-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+video.local-video {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(226, 184, 87, 0.4);
+  background: #000;
+}
+
+audio {
+  display: block;
+  width: 100%;
+  margin: 0 0 1em;
+  border-radius: 999px;
+}
+.cover {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(226, 184, 87, 0.4);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+.caption {
+  margin: 0.85em 0 1em;
+  font-size: 0.83em;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.help-link {
+  display: inline-block;
+  margin: 0.2em 0 0.9em;
+  font-size: 0.85em;
+  color: var(--gold) !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 하단 이전/다음 버튼: 금박 · 단청 포인트 */
+.nav-row { display: flex; gap: 0.7em; margin-top: 1.1em; }
+.nav-row .ui-btn,
+.nav-row .ui-btn:visited {
+  flex: 1;
+  margin: 0;
+  padding: 0.92em 0.5em;
+  background: linear-gradient(180deg, var(--gold) 0%, var(--gold-deep) 100%);
+  border: 1px solid rgba(255, 235, 185, 0.4);
+  border-radius: 8px;
+  color: #111419;
+  font-size: 0.96em;
+  font-weight: 800;
+  text-shadow: none;
+  box-shadow: 0 4px 14px rgba(226, 184, 87, 0.25);
+}
+.nav-row .ui-btn:first-child {
+  background: var(--palace-surface);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  box-shadow: none;
+}
+.nav-row .ui-btn:hover,
+.nav-row .ui-btn:focus {
+  filter: brightness(1.08);
+}
+
+/* 안내 다이얼로그 */
+#media-help .ui-content {
+  background: var(--palace-surface);
+  color: var(--hanji);
+}
+#media-help ul {
+  margin: 0 0 1.2em;
+  padding-left: 1.2em;
+  font-size: 0.92em;
+  line-height: 1.75;
+}
+#media-help li { margin-bottom: 0.45em; }
+#media-help .ui-btn,
+#media-help .ui-btn:hover {
+  background: linear-gradient(180deg, var(--gold) 0%, var(--gold-deep) 100%);
+  border: 0;
+  border-radius: 8px;
+  color: #111419;
+  font-weight: 800;
+  text-shadow: none;
+}
+
+/* ---------- 갤러리 / 팝업 ---------- */
+.home-btn.ui-btn,
+.home-btn.ui-btn:hover {
+  background: rgba(200, 62, 55, 0.2);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  color: var(--gold);
+  font-size: 0.8em;
+  font-weight: 700;
+  padding: 0.6em 0.95em;
+  margin-top: 0.8em;
+}
+.gallery-lead {
+  margin: 0.4em 0 1.1em;
+  font-size: 0.88em;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* 갤러리 카드: 전통 액자 프레임 스타일 */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8em;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.gallery-item,
+.gallery-item:hover,
+.gallery-item:focus {
+  display: block;
+  overflow: hidden;
+  background: var(--palace-surface);
+  border: 1px solid rgba(226, 184, 87, 0.35);
+  border-radius: 8px;
+  color: var(--hanji);
+  text-decoration: none;
+  text-shadow: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.22s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.gallery-thumb {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-bottom: 1px solid rgba(226, 184, 87, 0.22);
+  background: #0d1015;
+}
+.gallery-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+.gallery-caption {
+  display: block;
+  padding: 0.78em 0.85em;
+  font-size: 0.83em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--hanji);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .gallery-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold);
+    box-shadow: 0 8px 22px rgba(226, 184, 87, 0.22);
+  }
+  .gallery-item:hover .gallery-thumb img {
+    transform: scale(1.06);
+    filter: brightness(1.08);
+  }
+  .gallery-item:hover .gallery-caption {
+    background: linear-gradient(90deg, rgba(200, 62, 55, 0.22) 0%, var(--palace-elevated) 100%);
+    color: var(--gold);
+  }
+}
+
+.gallery-item:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-thumb img,
+  .gallery-caption,
+  .gallery-item { transition: none; }
+  .gallery-item:hover .gallery-thumb img { transform: none; }
+}
+
+#photoPopup {
+  background: #141820;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.85);
+}
+#photoPopup .popup-body {
+  padding: 2.6em 0.85em 1.1em;
+  text-align: center;
+}
+#photoPopup .popup-img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid rgba(226, 184, 87, 0.3);
+  background: #0b0d12;
+}
+#photoPopup .popup-caption {
+  margin: 0.9em 0 0;
+  font-family: "Noto Serif KR", "Batang", serif;
+  font-size: 1.05em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
